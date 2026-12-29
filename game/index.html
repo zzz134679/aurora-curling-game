@@ -262,7 +262,7 @@ function stepPhysics(dt){
  const moving=G.stones.filter(s=>s.state==='moving');
  const sweeping=(G.sweepEnergy>0.05||G.sweepHeld||G.spaceHeld)&&G.current&&G.current.team==='player'&&G.current.state==='moving';
  if(sweeping){
-  G.sweepEnergy=1;
+  if(G.sweepHeld||G.spaceHeld)G.sweepEnergy=1;
   const st=G.current;
   const rx=clamp(st.x+92,SHEET.x+10,SHEET.x+SHEET.w-10);
   const ry=clamp(st.y+G.sweepSide*44,SHEET.y+14,SHEET.y+SHEET.h-14);
@@ -871,6 +871,7 @@ function endPointer(e){
 cv.addEventListener('pointerup',endPointer);
 cv.addEventListener('pointercancel',endPointer);
 window.addEventListener('keydown',e=>{
+ if(e.repeat&&e.key!==' ')return;
  const k=e.key.toLowerCase();
  if(k===' '){e.preventDefault();initAudio();
   if(G.mode==='aim'&&G.current&&!G.paused)launch(G.current,190+G.aimPower*190,G.aimAngle,G.spin);
